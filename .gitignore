@@ -1,0 +1,177 @@
+# =============================================================================
+# Fluctuations & Information Distilled — .gitignore  (Physis L2)
+# =============================================================================
+
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Distribution / Packaging
+.Python
+build/
+dist/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+MANIFEST
+sdist/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ── Jupyter Notebook ─────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# ── NumPy / SciPy cache ──────────────────────────────────────────────────────
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+
+# ── 요동·정보 시뮬레이션 산출물 ─────────────────────────────────────────────
+# 랑주뱅 궤적, 브라운 운동 MSD, 실라드/란다우어 사이클, FDT 상관/응답 직렬화
+langevin_runs/
+brownian_traces/
+szilard_cycles/
+landauer_erasure_logs/
+fdt_correlation_runs/
+*.trajectory
+
+# ── Experiment outputs ───────────────────────────────────────────────────────
+# 생성된 그림 (각 챕터)
+# Ch1: 브라운 운동 궤적 · MSD ⟨x²⟩=2Dt · 상대 요동 1/√N
+# Ch2: 요동-소산 상관 vs 응답 · 아인슈타인 D=kT/γ · 존슨 잡음 스펙트럼
+# Ch3: 섀넌 엔트로피 · 최대 엔트로피 분포 · 상호정보
+# Ch4: 실라드 일 추출 · 란다우어 이중우물 소거 · 사이클 닫힘
+# Ch5: 란다우어 한계 vs 실제 칩 · 정보 엔진 일-정보 · 베켄슈타인 한계
+# Ch6: 영점 운동 · 카시미르 힘 · 폰 노이만/얽힘 엔트로피
+# Ch7: 종합 검증 그림 (브라운·실라드/란다우어·FDT)
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.pdf
+*.gif
+*.mp4
+
+# 결과 / 로그
+results/
+outputs/
+logs/
+runs/
+*.log
+*.csv
+*.tsv
+
+# ── 파라미터 sweep ───────────────────────────────────────────────────────────
+# 온도 T · 마찰 γ · step size dt sweep · 비트수 sweep
+sweeps/
+temperature_studies/
+gamma_studies/
+*.db
+*.sqlite
+*.sqlite3
+
+# ── 대규모 시뮬레이션 cache ──────────────────────────────────────────────────
+sim_cache/
+monte_carlo_cache/
+ensemble_cache/
+batch_results/
+
+# ── IDE / Editor ─────────────────────────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.code-workspace
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+
+# ── Documentation build ──────────────────────────────────────────────────────
+docs/_build/
+docs/generated/
+site/
+.mkdocs_cache/
+
+# ── LaTeX / 수식 PDF 빌드 ────────────────────────────────────────────────────
+# 일부 문서가 .tex 로 증명·유도 수식 export 하는 경우 대비
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+*.out
+*.bbl
+*.blg
+*.dvi
+*.lof
+*.lot
+
+# ── Secrets / Credentials ────────────────────────────────────────────────────
+.env.local
+.env.*.local
+secrets.py
+credentials.json
+*.pem
+*.key
+
+# ── Test / lint cache ────────────────────────────────────────────────────────
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# data/ 디렉토리 (참조 데이터 보존)
+data/
+datasets/
+raw/
+processed/
+!data/.gitkeep
